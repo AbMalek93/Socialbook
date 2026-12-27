@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b5cff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Socialbook">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/images/brand/apple-touch-icon.png">
+  <title>Socialbook</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/brand/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/mobile.css">
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script>Auth.requireLogin();</script>
+</head>
+<body>
+
+<!-- Top bar -->
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Socialbook home"><img src="assets/images/brand/logo.svg" alt=""><span>Socialbook</span></a>
+  <label class="search"><svg class="icon"><use href="#i-search"/></svg><input type="search" placeholder="Search Socialbook" aria-label="Search"></label>
+  <div class="topbar__spacer"></div>
+  <div class="menu-wrap">
+    <button class="icon-btn" id="notif-btn" aria-haspopup="true" aria-expanded="false" aria-label="Notifications"><svg class="icon"><use href="#i-bell"/></svg><span class="badge" id="notif-badge" hidden></span></button>
+    <div class="menu menu--wide" id="notif-panel"><h3 class="panel__title">Notifications</h3><div id="notif-list"></div></div>
+  </div>
+  <div class="menu-wrap">
+    <button class="icon-btn" id="chat-btn" aria-haspopup="true" aria-expanded="false" aria-label="Messages"><svg class="icon"><use href="#i-chat"/></svg><span class="badge" id="chat-badge" hidden></span></button>
+    <div class="menu menu--wide" id="chat-panel"><h3 class="panel__title">Messages</h3><div id="chat-list"></div></div>
+  </div>
+  <div class="menu-wrap">
+    <button id="menu-btn" aria-haspopup="true" aria-expanded="false" aria-label="Account menu"><img class="avatar" data-my-avatar src="assets/images/avatars/me.webp" alt=""></button>
+    <div class="menu" id="menu">
+      <a class="menu__user" href="#u/me"><img class="avatar" data-my-avatar src="assets/images/avatars/me.webp" alt=""><div><b class="user-name"></b><small>See your profile</small></div></a>
+      <hr>
+      <button class="menu__item" id="theme-btn" aria-pressed="false"><svg class="icon"><use href="#i-moon"/></svg>Dark mode<span class="switch"></span></button>
+      <a class="menu__item" href="#saved"><svg class="icon"><use href="#i-bookmark"/></svg>Saved</a>
+      <a class="menu__item" href="#archive"><svg class="icon"><use href="#i-archive"/></svg>Archive</a>
+      <a class="menu__item" href="#settings"><svg class="icon"><use href="#i-settings"/></svg>Settings and privacy</a>
+      <a class="menu__item" href="#"><svg class="icon"><use href="#i-help"/></svg>Help and support</a>
+      <button class="menu__item" id="logout-btn"><svg class="icon"><use href="#i-logout"/></svg>Log out</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- Left column -->
+  <aside class="sidebar sidebar--left">
+    <nav aria-label="Main">
+      <a class="nav__link" href="#" aria-current="page"><svg class="icon"><use href="#i-home"/></svg>Latest news</a>
+      <a class="nav__link" href="#u/me"><svg class="icon"><use href="#i-user"/></svg>Profile</a>
+      <a class="nav__link" href="#friends"><svg class="icon"><use href="#i-friends"/></svg>Friends</a>
+      <a class="nav__link" href="#groups"><svg class="icon"><use href="#i-group"/></svg>Groups</a>
+      <a class="nav__link" href="#pages"><svg class="icon"><use href="#i-flag"/></svg>Pages</a>
+      <a class="nav__link" href="#"><svg class="icon"><use href="#i-shop"/></svg>Marketplace</a>
+      <a class="nav__link" href="#"><svg class="icon"><use href="#i-watch"/></svg>Watch</a>
+    </nav>
+    <div><p class="sidebar__title">Your shortcuts</p><div id="shortcuts"></div></div>
+  </aside>
+
+  <!-- Feed -->
+  <main class="feed">
+    <div class="stories" id="stories" aria-label="Stories">
+      <button class="story story--add" id="story-add"><span>+</span>Add story</button>
+      <input type="file" id="story-file" accept="image/*" hidden>
+    </div>
+
+    <section class="card profile" id="profile" hidden>
+      <div class="profile__cover" id="p-cover"></div>
+      <div class="profile__head">
+        <img class="profile__avatar" id="p-avatar" alt="">
+        <div class="profile__who"><h1 id="p-name"></h1><p id="p-bio"></p></div>
+        <button class="btn btn--primary" id="p-edit" hidden>Edit profile</button>
+        <div class="profile__actions" id="p-actions" hidden>
+          <button class="btn btn--primary" id="p-friend" data-act="requestFriend">Add friend</button>
+          <button class="btn btn--ghost" id="p-decline" data-act="decline" hidden>Decline</button>
+          <button class="btn btn--primary" id="p-follow" data-act="follow">Follow</button>
+          <button class="btn btn--ghost" id="p-message" data-act="message">Message</button>
+        </div>
+      </div>
+      <p class="profile__stats"><span><b id="p-posts">0</b> posts</span><span>Joined <b id="p-joined"></b></span><span id="p-social" hidden></span></p>
+      <div class="profile__complete" id="p-complete" hidden><span id="p-complete-text"></span><i><b id="p-complete-bar"></b></i></div>
+      <div class="ptabs" role="tablist">
+        <button role="tab" data-tab="posts" aria-selected="true">Posts</button>
+        <button role="tab" data-tab="about" aria-selected="false">About</button>
+        <button role="tab" data-tab="reels" aria-selected="false">Reels</button>
+        <button role="tab" data-tab="photos" aria-selected="false">Photos</button>
+      </div>
+    </section>
+    <section class="card panel" id="about" hidden><dl class="about" id="about-list"></dl></section>
+
+    <section class="card panel" id="list-view" hidden>
+      <h2 class="panel__title"><span id="list-title"></span></h2><p class="comments__empty" id="list-note" style="padding:0"></p>
+    </section>
+    <section class="card panel" id="friends-view" hidden>
+      <h2 class="panel__title"><span>Friends</span></h2>
+      <div class="ptabs" id="f-tabs">
+        <button data-kind="friends" aria-selected="true">Friends</button><button data-kind="requests" aria-selected="false">Requests</button>
+        <button data-kind="followers" aria-selected="false">Followers</button><button data-kind="following" aria-selected="false">Following</button>
+      </div>
+      <div id="f-list"></div>
+    </section>
+    <section class="card panel" id="settings-view" hidden>
+      <h2 class="panel__title"><span>Settings and privacy</span></h2>
+      <div class="setting"><div><b>Dark mode</b><p>Use a darker color theme.</p></div><button class="menu__item switchbtn" id="s-theme" aria-pressed="false" aria-label="Dark mode"><span class="switch"></span></button></div>
+      <div class="setting"><div><b>Who can message you</b><p id="s-note"></p></div><select id="s-msg" aria-label="Who can message you"><option value="everyone">Everyone</option><option value="friends">Friends only</option></select></div>
+      <div class="setting"><div><b>Account email</b><p id="s-email"></p></div></div>
+      <form class="setting setting--stack" id="s-pass" novalidate>
+        <div><b>Change password</b><p>Use at least 8 characters.</p></div>
+        <input id="s-new" type="password" autocomplete="new-password" placeholder="New password" aria-label="New password">
+        <input id="s-new2" type="password" autocomplete="new-password" placeholder="Repeat new password" aria-label="Repeat new password">
+        <button class="btn btn--primary" type="submit">Update password</button>
+        <p class="comments__empty" id="s-pass-msg" hidden></p>
+      </form>
+      <div class="setting"><div><b>Log out</b><p>Sign out on this device.</p></div><button class="btn btn--ghost" id="s-logout">Log out</button></div>
+    </section>
+    <section class="card panel" id="pages-view" hidden>
+      <h2 class="panel__title"><span>Pages</span><button class="btn btn--primary" id="pg-create-btn">Create page</button></h2>
+      <p class="sidebar__title">Your pages</p><div id="pg-mine"></div>
+      <p class="sidebar__title" style="margin-top:12px">Discover</p><div id="pg-discover"></div>
+    </section>
+    <section class="card profile group" id="page" hidden>
+      <div class="profile__cover"></div>
+      <div class="profile__head">
+        <img class="profile__avatar" id="pg-icon" alt="">
+        <div class="profile__who"><h1 id="pg-name"></h1><p id="pg-desc"></p></div>
+        <div class="profile__actions"><button class="btn btn--primary" id="pg-follow" data-act="follow">Follow</button><button class="btn btn--ghost" id="pg-edit" hidden>Edit page</button><button class="btn btn--ghost" id="pg-delete" hidden>Delete page</button></div>
+      </div>
+      <p class="profile__stats"><span id="pg-meta"></span></p>
+      <div class="ptabs" id="pg-tabs" role="tablist" hidden><button data-tab="posts" aria-selected="true">Posts</button><button data-tab="dashboard" aria-selected="false">Dashboard</button></div>
+    </section>
+    <section class="card panel" id="page-dash" hidden>
+      <h2 class="panel__title"><span>Page dashboard</span></h2>
+      <div class="stats" id="pd-stats"></div>
+      <p class="comments__empty" id="pd-note" style="padding:8px 0"></p>
+      <p class="sidebar__title">Recent posts</p><div id="pd-recent"></div>
+    </section>
+    <section class="card panel" id="groups-view" hidden>
+      <h2 class="panel__title"><span>Groups</span><button class="btn btn--primary" id="g-create-btn">Create group</button></h2>
+      <p class="sidebar__title">Your groups</p><div id="g-mine"></div>
+      <p class="sidebar__title" style="margin-top:12px">Discover</p><div id="g-discover"></div>
+    </section>
+    <section class="card profile group" id="group" hidden>
+      <div class="profile__cover"></div>
+      <div class="profile__head">
+        <img class="profile__avatar" id="g-icon" alt="">
+        <div class="profile__who"><h1 id="g-name"></h1><p id="g-desc"></p></div>
+        <div class="profile__actions"><button class="btn btn--primary" id="g-join" data-act="join">Join group</button><button class="btn btn--ghost" id="g-delete" hidden>Delete group</button></div>
+      </div>
+      <p class="profile__stats"><span id="g-members"></span><span>Public group</span></p>
+    </section>
+
+    <section class="card composer" id="composer">
+      <div class="composer__head">
+        <img class="avatar" data-my-avatar src="assets/images/avatars/me.webp" alt="">
+        <textarea id="draft" rows="1" placeholder="What's on your mind?" aria-label="Write a post"></textarea>
+      </div>
+      <div class="composer__preview" id="preview" hidden>
+        <img id="preview-img" alt="Selected photo preview" hidden>
+        <video id="preview-video" controls playsinline hidden></video>
+        <button class="icon-btn" id="preview-remove" aria-label="Remove photo"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+      <p class="composer__error" id="composer-error" role="alert" hidden></p>
+      <div class="composer__tools">
+        <button class="btn btn--ghost"><svg class="icon"><use href="#i-video"/></svg>Live video</button>
+        <button class="btn btn--ghost" id="photo-btn"><svg class="icon"><use href="#i-photo"/></svg>Photo / Video</button>
+        <input type="file" id="photo-input" accept="image/*,video/*" hidden>
+        <button class="btn btn--primary" id="post-btn" disabled>Post</button>
+      </div>
+    </section>
+
+    <div id="posts"></div>
+    <button class="btn btn--pill" id="more-btn" style="align-self:center">Load more posts</button>
+  </main>
+
+  <!-- Right column -->
+  <aside class="sidebar sidebar--right">
+    <section class="card panel"><h3 class="panel__title">Events <a href="#">See all</a></h3><div id="events"></div></section>
+    <section class="card panel"><h3 class="panel__title">Sponsored <a href="#">Close</a></h3><img class="ad" src="assets/images/feed/ad.webp" alt="Advertisement" loading="lazy"></section>
+    <section class="card panel"><h3 class="panel__title">Contacts <a href="#">Hide chat</a></h3><div id="contacts"></div></section>
+  </aside>
+</div>
+
+<section class="chatbox" id="chatbox" hidden aria-label="Chat">
+  <header class="chatbox__head"><img class="avatar avatar--sm" id="chat-avatar" alt=""><b id="chat-name"></b>
+    <button class="icon-btn" id="chat-clear" aria-label="Delete chat"><svg class="icon"><use href="#i-trash"/></svg></button>
+    <button class="icon-btn" id="chat-close" aria-label="Close chat"><svg class="icon"><use href="#i-close"/></svg></button></header>
+  <div class="chatbox__log" id="chat-log"></div>
+  <div class="stickers" id="sticker-tray" hidden></div>
+  <form class="comments__form chatbox__form" id="chat-form">
+    <button type="button" class="icon-btn" id="chat-file-btn" aria-label="Send a file"><svg class="icon"><use href="#i-paperclip"/></svg></button>
+    <button type="button" class="icon-btn" id="chat-image-btn" aria-label="Send a photo"><svg class="icon"><use href="#i-photo"/></svg></button>
+    <button type="button" class="icon-btn" id="chat-sticker" aria-label="Stickers"><svg class="icon"><use href="#i-smile"/></svg></button>
+    <input name="m" maxlength="2000" autocomplete="off" placeholder="Message…" aria-label="Message"><button class="btn btn--primary" type="submit">Send</button>
+    <input type="file" id="chat-image" accept="image/*" hidden><input type="file" id="chat-file" hidden>
+  </form>
+</section>
+
+<dialog class="dialog" id="pm-dialog" aria-labelledby="pm-title">
+  <form id="pm-form" novalidate>
+    <h2 id="pm-title"></h2>
+    <textarea id="pm-text" rows="5" maxlength="2000" hidden aria-label="Post text"></textarea>
+    <div id="pm-options" class="radios" hidden></div>
+    <p class="composer__error" id="pm-error" role="alert" hidden></p>
+    <div class="dialog__actions"><button type="button" class="btn btn--ghost" id="pm-cancel">Cancel</button><button type="submit" class="btn btn--primary" id="pm-save">Save</button></div>
+  </form>
+</dialog>
+
+<dialog class="dialog" id="story-dialog" aria-labelledby="story-title">
+  <form id="story-form" novalidate>
+    <h2 id="story-title">Create story</h2>
+    <img class="story-preview" id="story-preview" alt="Story preview">
+    <label>Caption<input id="story-caption" maxlength="140" placeholder="Add a caption (optional)"></label>
+    <p class="composer__error" id="story-error" role="alert" hidden></p>
+    <div class="dialog__actions"><button type="button" class="btn btn--ghost" id="story-cancel">Cancel</button><button type="submit" class="btn btn--primary" id="story-save">Share story</button></div>
+  </form>
+</dialog>
+
+<dialog class="dialog" id="page-dialog" aria-labelledby="page-title">
+  <form id="page-form" novalidate>
+    <h2 id="page-title">Create page</h2>
+    <label>Page name<input id="pf-name" maxlength="80" required placeholder="e.g. Rahim's Bakery"></label>
+    <label>Category<select id="pf-cat"></select></label>
+    <label>Description<textarea id="pf-desc" rows="3" maxlength="500" placeholder="What is this page about?"></textarea></label>
+    <p class="composer__error" id="pf-error" role="alert" hidden></p>
+    <div class="dialog__actions"><button type="button" class="btn btn--ghost" id="pf-cancel">Cancel</button><button type="submit" class="btn btn--primary" id="pf-save">Create</button></div>
+  </form>
+</dialog>
+
+<dialog class="dialog" id="group-dialog" aria-labelledby="group-title">
+  <form id="group-form" novalidate>
+    <h2 id="group-title">Create group</h2>
+    <label>Group name<input id="gf-name" maxlength="60" required placeholder="e.g. Photography lovers"></label>
+    <label>Description<textarea id="gf-desc" rows="3" maxlength="300" placeholder="What is this group about?"></textarea></label>
+    <p class="composer__error" id="gf-error" role="alert" hidden></p>
+    <div class="dialog__actions"><button type="button" class="btn btn--ghost" id="gf-cancel">Cancel</button><button type="submit" class="btn btn--primary" id="gf-save">Create</button></div>
+  </form>
+</dialog>
+
+<dialog class="dialog" id="edit-dialog" aria-labelledby="edit-title">
+  <form id="edit-form" novalidate>
+    <h2 id="edit-title">Edit profile</h2>
+    <label>Name<input id="e-name" maxlength="60" required></label>
+    <label>Bio<textarea id="e-bio" rows="3" maxlength="300" placeholder="Tell people about yourself"></textarea></label>
+    <label>Work<input id="e-work" maxlength="100" placeholder="Where do you work?"></label>
+    <label>Education<input id="e-education" maxlength="100" placeholder="Where did you study?"></label>
+    <label>Lives in<input id="e-location" maxlength="100" placeholder="City, country"></label>
+    <div class="dialog__files">
+      <button type="button" class="btn btn--ghost" id="e-avatar-btn"><svg class="icon"><use href="#i-camera"/></svg><span>Profile photo</span></button>
+      <button type="button" class="btn btn--ghost" id="e-cover-btn"><svg class="icon"><use href="#i-photo"/></svg><span>Cover photo</span></button>
+      <input type="file" id="e-avatar" accept="image/*" hidden><input type="file" id="e-cover" accept="image/*" hidden>
+    </div>
+    <p class="composer__error" id="e-error" role="alert" hidden></p>
+    <div class="dialog__actions"><button type="button" class="btn btn--ghost" id="e-cancel">Cancel</button><button type="submit" class="btn btn--primary" id="e-save">Save</button></div>
+  </form>
+</dialog>
+
+<footer class="footer">&copy; 2022 Socialbook. Designed by Ab. Malek.</footer>
+<nav class="bottomnav" aria-label="Main">
+  <a href="#" data-nav="home" aria-current="page"><svg class="icon"><use href="#i-home"/></svg>Home</a>
+  <a href="#friends" data-nav="friends"><svg class="icon"><use href="#i-friends"/></svg>Friends</a>
+  <a href="#groups" data-nav="groups"><svg class="icon"><use href="#i-group"/></svg>Groups</a>
+  <a href="#pages" data-nav="pages"><svg class="icon"><use href="#i-flag"/></svg>Pages</a>
+  <a href="#u/me" data-nav="profile"><svg class="icon"><use href="#i-user"/></svg>Profile</a>
+</nav>
+<button class="to-top" id="to-top" aria-label="Back to top"><svg class="icon"><use href="#i-up"/></svg></button>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/social.js"></script>
+<script src="assets/js/chat.js"></script>
+<script src="assets/js/groups.js"></script>
+<script src="assets/js/stories.js"></script>
+<script src="assets/js/pages.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/lightbox.js"></script>
+<script src="assets/js/postops.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pwa.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+/* ==========================================================
+   variables.css  -  Design tokens.
+   Change colors, fonts and sizes here and the whole site updates.
+   ========================================================== */
+:root {
+  /* Brand */
+  --brand: #0b5cff;
+  --brand-ink: #ffffff;       /* text on brand color */
+  --brand-soft: #e1ebff;
+  --accent: #e8a33d;
+
+  /* Surfaces */
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --surface-2: #f5f7f9;
+  --line: #dde3e9;
+
+  /* Text */
+  --ink: #16202b;
+  --ink-2: #56626f;
+
+  /* Status */
+  --danger: #c0344b;
+  --success: #2f7d4f;
+  --online: #2fb36d;
+
+  /* Type and shape */
+  --font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+  --shadow: 0 12px 32px rgba(0, 0, 0, .14);
+
+  /* Layout */
+  --topbar-h: 60px;
+  --col-left: 240px;
+  --col-feed: 600px;
+  --col-right: 300px;
+}
+
+/* Dark theme: only the colors that change */
+:root[data-theme="dark"] {
+  --brand: #6ea2ff;
+  --brand-ink: #061a40;
+  --brand-soft: #14264d;
+  --bg: #0f151b;
+  --surface: #18212a;
+  --surface-2: #1f2a35;
+  --line: #2b3947;
+  --ink: #eaf0f5;
+  --ink-2: #9aa9b8;
+  --danger: #ff7b90;
+  --success: #5fbf88;
+}

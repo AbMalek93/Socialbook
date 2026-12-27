@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b5cff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Socialbook">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/images/brand/apple-touch-icon.png">
+  <title>Log in | Socialbook</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/brand/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body>
+<div class="auth">
+  <section class="auth__intro">
+    <a class="brand" href="login.html"><img src="assets/images/brand/logo-white.svg" alt="">Socialbook</a>
+    <div>
+      <h1>Keep up with the people you know.</h1>
+      <p>Share updates, follow friends and join groups in one place.</p>
+    </div>
+    <small>&copy; 2022 Socialbook</small>
+  </section>
+
+  <main class="auth__panel">
+    <div class="auth__box">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-in" aria-selected="true" aria-controls="panel-in">Log in</button>
+        <button role="tab" id="tab-up" aria-selected="false" aria-controls="panel-up">Create account</button>
+      </div>
+      <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+      <!-- LOG IN -->
+      <section id="panel-in" role="tabpanel" aria-labelledby="tab-in">
+        <h2>Welcome back</h2>
+        <p class="auth__sub">Log in to see what's new.</p>
+        <form class="form" id="form-in" novalidate>
+          <div class="field">
+            <label for="li-email">Email</label>
+            <div class="input"><input id="li-email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+            <p class="field__error" data-error="li-email" hidden></p>
+          </div>
+          <div class="field">
+            <label for="li-pass">Password</label>
+            <div class="input">
+              <input id="li-pass" type="password" autocomplete="current-password" placeholder="Enter your password">
+              <button type="button" class="eye" aria-label="Show password"><svg class="icon"><use href="#i-eye"/></svg></button>
+            </div>
+            <p class="field__error" data-error="li-pass" hidden></p>
+          </div>
+          <div class="row">
+            <label class="check"><input type="checkbox" id="remember"> Keep me logged in</label>
+            <a href="#" class="link" id="forgot">Forgot password?</a>
+          </div>
+          <button class="btn btn--primary" type="submit">Log in</button>
+        </form>
+        <p class="auth__switch">New to Socialbook? <button type="button" class="link" data-go="up">Create an account</button></p>
+        <p class="demo">Try the demo account. <button type="button" class="link" id="fill-demo">Fill in demo details</button></p>
+      </section>
+
+      <!-- SIGN UP -->
+      <section id="panel-up" role="tabpanel" aria-labelledby="tab-up" hidden>
+        <h2>Create your account</h2>
+        <p class="auth__sub">It takes less than a minute.</p>
+        <form class="form" id="form-up" novalidate>
+          <div class="field">
+            <label for="su-name">Full name</label>
+            <div class="input"><input id="su-name" type="text" autocomplete="name" placeholder="Your name"></div>
+            <p class="field__error" data-error="su-name" hidden></p>
+          </div>
+          <div class="field">
+            <label for="su-email">Email</label>
+            <div class="input"><input id="su-email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+            <p class="field__error" data-error="su-email" hidden></p>
+          </div>
+          <div class="field">
+            <label for="su-pass">Password</label>
+            <div class="input">
+              <input id="su-pass" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+              <button type="button" class="eye" aria-label="Show password"><svg class="icon"><use href="#i-eye"/></svg></button>
+            </div>
+            <div class="meter" id="meter" data-level="0" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <p class="field__hint" id="meter-text">Use 8 or more characters with letters and numbers.</p>
+            <p class="field__error" data-error="su-pass" hidden></p>
+          </div>
+          <div class="field">
+            <label class="check"><input type="checkbox" id="terms"> I agree to the terms and privacy policy</label>
+            <p class="field__error" data-error="terms" hidden></p>
+          </div>
+          <button class="btn btn--primary" type="submit">Create account</button>
+        </form>
+        <p class="auth__switch">Already have an account? <button type="button" class="link" data-go="in">Log in</button></p>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/login.js"></script>
+<script src="assets/js/pwa.js"></script>
+</body>
+</html>
